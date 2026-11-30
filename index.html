@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Я здесь впервые</title>
+  <meta name="description" content="Первый раз в церкви? Расскажем просто: как проходит служение, когда приходить и кому написать.">
+  <meta name="theme-color" content="#FBF5EC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23C2643F'/%3E%3Cpath d='M32 14v36M22 26h20' stroke='%23FBF5EC' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#expect" data-t="nav.expect">Что вас ждёт</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" data-bind="church.name"></a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#expect" data-t="nav.expect"></a>
+        <a href="#schedule" data-t="nav.schedule"></a>
+        <a href="#contact" data-t="nav.contact"></a>
+        <a href="#faq" data-t="nav.faq"></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Язык / Jazyk">
+        <button type="button" data-lang="ru" aria-label="Русский">RU</button>
+        <button type="button" data-lang="sk" aria-label="Slovensky">SK</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow" data-t="hero.eyebrow"></p>
+          <h1 data-t="hero.title"></h1>
+          <p class="lead" data-t="hero.lead"></p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#schedule" data-t="hero.ctaPrimary"></a>
+            <a class="btn btn--ghost" href="#contact" data-t="hero.ctaSecondary"></a>
+          </div>
+        </div>
+        <figure class="hero__photo" id="heroPhoto">
+          <figcaption data-t="hero.photoCaption"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="expect">
+      <div class="wrap">
+        <h2 data-t="expect.title"></h2>
+        <p class="section__lead" data-t="expect.lead"></p>
+        <div class="cards" id="expectCards"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="schedule">
+      <div class="wrap">
+        <h2 data-t="schedule.title"></h2>
+        <p class="section__lead" data-t="schedule.lead"></p>
+        <div class="schedule">
+          <ul class="times" id="times"></ul>
+          <div class="place">
+            <div class="map">
+              <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <dl class="place__info" id="placeInfo"></dl>
+            <a class="btn btn--ghost btn--small" id="mapLink" target="_blank" rel="noopener" data-t="schedule.openMap"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div class="contact__photo" id="pastorPhoto" aria-hidden="true"></div>
+          <div class="contact__body">
+            <h2 data-t="contact.title"></h2>
+            <p class="contact__who"><strong data-bind="contact.name"></strong> · <span data-bind="contact.role"></span></p>
+            <p class="section__lead" id="contactLead"></p>
+            <div class="contact__buttons">
+              <a class="btn btn--tg" id="tgLink" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 3.3a1 1 0 0 0-1-.2L2.6 10.2a1 1 0 0 0 0 1.9l4.9 1.7 1.8 5.7a1 1 0 0 0 1.7.4l2.6-2.6 4.8 3.6a1 1 0 0 0 1.6-.6l3.2-16a1 1 0 0 0-.3-1Zm-4 3.9-8.5 7.6-.3 3-1.2-3.9 10-6.7Z"/></svg>
+                <span data-t="contact.telegram"></span>
+              </a>
+              <a class="btn btn--wa" id="waLink" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+                <span data-t="contact.whatsapp"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="faq">
+      <div class="wrap wrap--narrow">
+        <h2 data-t="faq.title"></h2>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer__line" data-t="footer.line"></p>
+      <p><span data-bind="church.name"></span> · <span data-bind="church.address"></span></p>
+      <p class="footer__ph" id="phNote" hidden data-t="footer.placeholderNote"></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="texts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
